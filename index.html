@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DotMuscle — Тренируй механику Dota 2 до автоматизма</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cyan: #00f2ff;
+            --purple: #bd00ff;
+            --dark: #0a0e1a;
+            --darker: #050810;
+            --light: #ffffff;
+            --gray: #8b92a8;
+            --gradient: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-text-fill-color: white;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            padding: 12px 28px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 120px 5%;
+            text-align: center;
+            background: radial-gradient(ellipse at top, rgba(0, 242, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(189, 0, 255, 0.1) 0%, transparent 50%);
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid var(--cyan);
+            border-radius: 50px;
+            color: var(--cyan);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            padding: 18px 40px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            padding: 18px 40px;
+            border-radius: 12px;
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            color: var(--cyan);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.05) 0%, rgba(189, 0, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 242, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 120px 5%;
+            background: var(--darker);
+        }
+
+        .steps {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .step {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.03) 0%, rgba(189, 0, 255, 0.03) 100%);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            border-color: rgba(0, 242, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Drills Section */
+        .drills {
+            padding: 120px 5%;
+            background: var(--dark);
+        }
+
+        .drills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .drill-card {
+            background: linear-gradient(135deg, rgba(189, 0, 255, 0.1) 0%, rgba(0, 242, 255, 0.1) 100%);
+            border: 1px solid rgba(189, 0, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .drill-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(189, 0, 255, 0.2);
+        }
+
+        .drill-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .drill-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .drill-time {
+            color: var(--cyan);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 120px 5%;
+            background: var(--darker);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.05) 0%, rgba(189, 0, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 120px;
+            color: var(--purple);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 120px 5%;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(0, 242, 255, 0.15) 0%, transparent 70%);
+        }
+
+        .cta-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1) 0%, rgba(189, 0, 255, 0.1) 100%);
+            border: 2px solid rgba(0, 242, 255, 0.3);
+            border-radius: 30px;
+            padding: 80px 40px;
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 242, 255, 0.1);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-cta, .cta-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary, .btn-secondary {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card, .step, .drill-card, .testimonial-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            DotMuscle
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Возможности</a></li>
+            <li><a href="#how-it-works">Как работает</a></li>
+            <li><a href="#drills">Тренировки</a></li>
+            <li><a href="#testimonials">Отзывы</a></li>
+        </ul>
+        <a href="#download" class="nav-cta">Скачать бесплатно</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">🔥 Более 50,000 игроков уже тренируются</div>
+        <h1>Доведи механику Dota 2<br>до автоматизма</h1>
+        <p class="hero-subtitle">
+            Бесплатный тренажёр мышечной памяти. Тренируй комбо, тайминги предметов и скиллшоты за 5 минут в день
+        </p>
+        
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">82%</div>
+                <div class="stat-label">Улучшение комбо за 2 недели</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">90с</div>
+                <div class="stat-label">Средняя тренировка</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0₽</div>
+                <div class="stat-label">Полностью бесплатно</div>
+            </div>
+        </div>
+
+        <div class="hero-cta">
+            <a href="#download" class="btn-primary">
+                ⬇ Скачать для Windows
+            </a>
+            <a href="#demo" class="btn-secondary">
+                ▶ Смотреть демо
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <div class="section-tag">Возможности</div>
+            <h2 class="section-title">Всё для идеальной механики</h2>
+            <p class="section-subtitle">Инструменты, которые действительно работают</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Персональные тренировки</h3>
+                <p class="feature-desc">
+                    AI анализирует твои реплеи и находит слабые места. Получаешь индивидуальные дрели именно для твоих проблем.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Микро-дрели 90 секунд</h3>
+                <p class="feature-desc">
+                    Короткие интенсивные тренировки вместо часовых сессий. Combo Chain, Skillshot Lab, Item Timing и многое другое.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">100% VAC-safe</h3>
+                <p class="feature-desc">
+                    Используем только официальные API. Никакого чтения памяти или инжекта. Играй спокойно — бана не будет.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Отслеживание прогресса</h3>
+                <p class="feature-desc">
+                    Видишь рост своей скорости реакции, точности скиллшотов и таймингов. Стрики и достижения мотивируют.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3 class="feature-title">Shadow Practice</h3>
+                <p class="feature-desc">
+                    Тренируйся без запуска Dota 2. В браузере или приложении. Идеально для разминки перед игрой.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Сообщество создателей</h3>
+                <p class="feature-desc">
+                    Скачивай дрели от про-игроков и тренеров. Делись своими наработками с комьюнити.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <div class="section-tag">Как это работает</div>
+            <h2 class="section-title">Начни улучшаться за 4 шага</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Подключи Steam</h3>
+                    <p>Авторизуйся через Steam и разреши доступ к истории матчей. Мы проанализируем последние 20 игр через OpenDota API.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Получи анализ ошибок</h3>
+                    <p>AI найдёт повторяющиеся проблемы: задержки в использовании предметов, промахи скиллшотов, медленные комбо.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Тренируйся 5 минут в день</h3>
+                    <p>Выполняй 3-5 персональных дрелей ежедневно. Каждая тренировка занимает всего 90 секунд.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Смотри результат в игре</h3>
+                    <p>Уже через 2 недели заметишь, что комбо и предметы прожимаются на рефлексе. Твой MMR скажет спасибо.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drills Section -->
+    <section class="drills" id="drills">
+        <div class="section-header">
+            <div class="section-tag">Типы тренировок</div>
+            <h2 class="section-title">Выбери свой челлендж</h2>
+        </div>
+
+        <div class="drills-grid">
+            <div class="drill-card">
+                <div class="drill-icon">⚡</div>
+                <div class="drill-name">Combo Chain</div>
+                <div class="drill-time">90 секунд</div>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 14px;">
+                    Отработай идеальную последовательность способностей
+                </p>
+            </div>
+
+            <div class="drill-card">
+                <div class="drill-icon">🎯</div>
+                <div class="drill-name">Skillshot Lab</div>
+                <div class="drill-time">90 секунд</div>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 14px;">
+                    Попадай по движущимся целям с идеальной точностью
+                </p>
+            </div>
+
+            <div class="drill-card">
+                <div class="drill-icon">🛡️</div>
+                <div class="drill-name">Item Timing</div>
+                <div class="drill-time">90 секунд</div>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 14px;">
+                    Активируй BKB, Blink и другие предметы в идеальный момент
+                </p>
+            </div>
+
+            <div class="drill-card">
+                <div class="drill-icon">🔄</div>
+                <div class="drill-name">Cancel & Cast</div>
+                <div class="drill-time">90 секунд</div>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 14px;">
+                    Отменяй анимации и кастуй способности быстрее
+                </p>
+            </div>
+
+            <div class="drill-card">
+                <div class="drill-icon"></div>
+                <div class="drill-name">Reaction Test</div>
+                <div class="drill-time">60 секунд</div>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 14px;">
+                    Тренируй скорость реакции на визуальные триггеры
+                </p>
+            </div>
+
+            <div class="drill-card">
+                <div class="drill-icon"></div>
+                <div class="drill-name">Pro Combo</div>
+                <div class="drill-time">120 секунд</div>
+                <p style="color: var(--gray); margin-top: 10px; font-size: 14px;">
+                    Повтори комбо от профессиональных игроков
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <div class="section-tag">Отзывы</div>
+            <h2 class="section-title">Что говорят игроки</h2>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    Наконец-то перестал промахиваться хуком на Pudge! После 2 недель тренировок в DotMuscle попал 8 из 10 хуков в ранкеде. Это реально работает.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AK</div>
+                    <div class="author-info">
+                        <h4>AlexK</h4>
+                        <p>Ancient, 7.2 KMM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    BKB теперь активирую на рефлексе. Раньше всегда тупил в критические моменты, а сейчас вообще не думаю об этом — руки сами делают.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DM</div>
+                    <div class="author-info">
+                        <h4>DotaMaster</h4>
+                        <p>Divine, 6.8 KMM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    Как тренер рекомендую всем своим студентам. Отличная альтернатива дорогим коучам для отработки механики. Бесплатно и эффективно.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">PC</div>
+                    <div class="author-info">
+                        <h4>ProCoach</h4>
+                        <p>Тренер Tier-2 команды</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="download">
+        <div class="cta-box">
+            <h2>Готов прокачать механику?</h2>
+            <p>Присоединяйся к 50,000+ игроков, которые уже тренируются с DotMuscle</p>
+            <div class="hero-cta">
+                <a href="#" class="btn-primary">
+                    ⬇ Скачать для Windows
+                </a>
+                <a href="#" class="btn-secondary">
+                    📱 Версия для macOS (скоро)
+                </a>
+            </div>
+            <p style="margin-top: 30px; font-size: 14px; color: var(--gray);">
+                ✅ Бесплатно • ✅ Без регистрации • ✅ VAC-safe
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    DotMuscle
+                </div>
+                <p>Бесплатный тренажёр мышечной памяти для Dota 2. Тренируй комбо, тайминги и скиллшоты до автоматизма.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">💬</a>
+                    <a href="#">📺</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Продукт</h4>
+                <ul>
+                    <li><a href="#">Скачать</a></li>
+                    <li><a href="#">Возможности</a></li>
+                    <li><a href="#">Дрели</a></li>
+                    <li><a href="#">Roadmap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="#">Гайды</a></li>
+                    <li><a href="#">API документация</a></li>
+                    <li><a href="#">База знаний</a></li>
+                    <li><a href="#">Блог</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Для прессы</a></li>
+                    <li><a href="#">Партнёрство</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 DotMuscle. Not affiliated with Valve Corporation. Dota 2 is a registered trademark of Valve Corporation.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step, .drill-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
